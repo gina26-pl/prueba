@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.2 Operaciones con vectores · Vectores en el espacio</title>
+  <meta name="description" content="Suma, resta y multiplicación de vectores por un escalar en el espacio, con la ley del paralelogramo en 3D.">
+  <meta name="author" content="Mtra. Georgina Elizabeth Partida López, Universidad Autónoma de Nayarit">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="lib/katex/katex.min.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script defer src="lib/katex/katex.min.js"></script>
+  <script defer src="lib/katex/contrib/auto-render.min.js"></script>
+  <script type="importmap">
+  { "imports": { "three": "./lib/three/three.module.min.js", "three/addons/": "./lib/three/addons/" } }
+  </script>
+  <script type="module" src="js/pagina.js"></script>
+</head>
+<body>
+<header class="encabezado">
+  <a class="marca" href="index.html">Vectores en el espacio</a>
+  <div class="sub">Geometría Analítica del Espacio · Material interactivo</div>
+  <nav class="menu" aria-label="Secciones">
+      <a href="index.html">Inicio</a>
+      <a href="1-1-vectores.html">1.1 Vectores</a>
+      <a href="1-2-operaciones.html" aria-current="page">1.2 Operaciones</a>
+      <a href="1-3-producto-escalar.html">1.3 Producto escalar</a>
+      <a href="1-4-producto-vectorial.html">1.4 Producto vectorial</a>
+      <a href="1-5-producto-mixto.html">1.5 Producto mixto</a>
+      <a href="practica.html">Práctica</a>
+  </nav>
+</header>
+<main id="contenido">
+<noscript><p class="sin-js">Este material necesita JavaScript activado para mostrar las escenas 3D y los ejercicios.</p></noscript>
+<h1>1.2 Operaciones con vectores</h1>
+<p class="intro">Suma, resta y multiplicación por un escalar. Elige una operación, modifica los vectores y compara el cálculo por componentes con la construcción geométrica.</p>
+
+<h2>Definiciones</h2>
+<div class="definicion">
+  <p>Para $\vec u = (u_1,u_2,u_3)$, $\vec v = (v_1,v_2,v_3)$ y un escalar $k\in\mathbb{R}$:</p>
+  $$\vec u + \vec v = (u_1+v_1,\ u_2+v_2,\ u_3+v_3), \qquad \vec u - \vec v = \vec u + (-1)\vec v, \qquad k\,\vec u = (k u_1,\ k u_2,\ k u_3).$$
+  <p><strong>Suma:</strong> regla del triángulo (se coloca el origen de $\vec v$ en la punta de $\vec u$) o ley del paralelogramo (la suma es la diagonal que parte del origen común).</p>
+  <p><strong>Producto por escalar:</strong> $k\vec u$ es paralelo a $\vec u$, con magnitud $|k|\,\lVert\vec u\rVert$; conserva el sentido si $k>0$ y lo invierte si $k<0$.</p>
+</div>
+
+<div class="laboratorio">
+  <div id="escena" aria-label="Escena 3D de operaciones con vectores."></div>
+  <div class="panel" id="panel"></div>
+</div>
+<div class="lectura" id="lectura" aria-live="polite"></div>
+
+<div class="explora">
+  <h3>Para explorar</h3>
+  <ol>
+    <li>En modo suma, activa la regla del triángulo. ¿Por qué se obtiene el mismo vector si primero colocas $\vec v$ y después $\vec u$? ¿Qué propiedad ilustra?</li>
+    <li>En modo resta, ¿qué diagonal del paralelogramo corresponde a $\vec u - \vec v$? ¿Y a $\vec v - \vec u$?</li>
+    <li>En modo producto por escalar, mueve $k$ de $-3$ a $3$. ¿Para qué valores se invierte el sentido? ¿Cuándo se obtiene el vector cero?</li>
+    <li>En combinación lineal, fija $\vec u$ y $\vec v$ no paralelos y mueve $a$ y $b$. ¿Puedes salir del plano que generan $\vec u$ y $\vec v$?</li>
+  </ol>
+</div>
+
+<h2>Propiedades</h2>
+<div class="tarjeta">
+  <p>Para cualesquiera vectores $\vec u, \vec v, \vec w$ y escalares $a, b$:</p>
+  <table class="tabla">
+    <tr><th>Propiedad</th><th>Enunciado</th></tr>
+    <tr><td>Conmutativa</td><td>$\vec u + \vec v = \vec v + \vec u$</td></tr>
+    <tr><td>Asociativa</td><td>$(\vec u + \vec v) + \vec w = \vec u + (\vec v + \vec w)$</td></tr>
+    <tr><td>Neutro aditivo</td><td>$\vec u + \vec 0 = \vec u$</td></tr>
+    <tr><td>Inverso aditivo</td><td>$\vec u + (-\vec u) = \vec 0$</td></tr>
+    <tr><td>Distributivas</td><td>$a(\vec u + \vec v) = a\vec u + a\vec v, \quad (a+b)\vec u = a\vec u + b\vec u$</td></tr>
+    <tr><td>Asociativa mixta y unidad</td><td>$a(b\vec u) = (ab)\vec u, \quad 1\,\vec u = \vec u$</td></tr>
+  </table>
+  <p>Dos vectores no nulos son <strong>paralelos</strong> si y sólo si uno es múltiplo escalar del otro: $\vec v = k\vec u$.</p>
+</div>
+
+<h2>Ejercicios</h2>
+<div id="ejercicios"></div>
+
+<div class="navegacion-pie">
+  <a href="1-1-vectores.html">← 1.1 Vectores en el espacio</a>
+  <a href="1-3-producto-escalar.html">1.3 Producto escalar →</a>
+</div>
+
+<script type="module">
+import { Escena, COLORES } from './js/escena.js';
+import { controlVector, controlEscalar, casillas, selectorModo } from './js/controles.js';
+import { fmt, par, fmtVec, fmtRaiz, norma, norma2, suma, resta, escalar, renderizar } from './js/mate.js';
+import { montarEjercicios } from './js/ejercicios.js';
+import { g12 } from './js/generadores.js';
+
+const esc = new Escena(document.getElementById('escena'));
+const panel = document.getElementById('panel');
+const modo = selectorModo(panel, [['suma', '\\vec u+\\vec v'], ['resta', '\\vec u-\\vec v'], ['escalar', 'k\\,\\vec u'], ['comb', 'a\\vec u+b\\vec v']], 'suma', ajustar);
+const cU = controlVector(panel, { titulo: '\\vec u', color: COLORES.u, valor: [3, 1, 1] }, dibujar);
+const cV = controlVector(panel, { titulo: '\\vec v', color: COLORES.v, valor: [-1, 3, 2] }, dibujar);
+const cK = controlEscalar(panel, { titulo: '\\text{Escalar } k', etiqueta: 'k', valor: 1.5, min: -3, max: 3 }, dibujar);
+const cA = controlEscalar(panel, { titulo: '\\text{Escalar } a', etiqueta: 'a', valor: 1, min: -3, max: 3 }, dibujar);
+const cB = controlEscalar(panel, { titulo: '\\text{Escalar } b', etiqueta: 'b', valor: -1, min: -3, max: 3 }, dibujar);
+const op = casillas(panel, [['par', 'Paralelogramo', true], ['tri', 'Regla del triángulo', false]], dibujar);
+
+function ajustar() {
+  const m = modo.valor;
+  cV.mostrar(m !== 'escalar');
+  cK.mostrar(m === 'escalar');
+  cA.mostrar(m === 'comb'); cB.mostrar(m === 'comb');
+  dibujar();
+}
+
+function dibujar() {
+  const m = modo.valor, u = cU.valor, v = cV.valor, O = [0, 0, 0];
+  esc.limpiar();
+  const L = document.getElementById('lectura');
+  let html = '';
+  if (m === 'suma' || m === 'resta') {
+    const vv = m === 'suma' ? v : escalar(-1, v);
+    const r = suma(u, vv);
+    esc.flecha(O, u, COLORES.u, { etiqueta: '\\vec u' });
+    esc.flecha(O, v, COLORES.v, { etiqueta: '\\vec v' });
+    if (m === 'resta') {
+      esc.flecha(O, vv, COLORES.v, { etiqueta: '-\\vec v', opacidad: 0.45 });
+      esc.flecha(v, u, COLORES.r, { etiqueta: null, opacidad: 0.5, grosor: 0.8 });
+      esc.segmento(O, r, COLORES.gris, { discontinuo: true });
+    }
+    if (op.par) {
+      esc.poligono([O, u, suma(u, vv), vv], COLORES.r, 0.12);
+      esc.segmento(u, suma(u, vv), COLORES.gris, { discontinuo: true });
+      esc.segmento(vv, suma(u, vv), COLORES.gris, { discontinuo: true });
+    }
+    if (op.tri) {
+      esc.flecha(u, suma(u, vv), m === 'suma' ? COLORES.v : COLORES.v, { opacidad: 0.5, grosor: 0.8 });
+    }
+    esc.flecha(O, r, COLORES.r, { etiqueta: m === 'suma' ? '\\vec u+\\vec v' : '\\vec u-\\vec v', grosor: 1.25 });
+    const s = m === 'suma' ? '+' : '-';
+    html = `<p>$$\\vec u ${s} \\vec v = ${fmtVec(u)} ${s} ${fmtVec(v)} = \\left(${u.map((c, i) => `${fmt(c)}${s}${par(v[i])}`).join(',\\ ')}\\right) = ${fmtVec(r)}$$</p>
+      <p>$$\\lVert\\vec u ${s} \\vec v\\rVert = ${fmtRaiz(norma2(r)).latex} \\qquad \\lVert\\vec u\\rVert + \\lVert\\vec v\\rVert \\approx ${fmt(norma(u) + norma(v))}$$</p>
+      <p>Observa la <strong>desigualdad del triángulo</strong>: $\\lVert\\vec u ${s} \\vec v\\rVert \\le \\lVert\\vec u\\rVert + \\lVert\\vec v\\rVert$.${m === 'resta' ? ' La flecha verde tenue, de la punta de $\\vec v$ a la punta de $\\vec u$, es otro representante de $\\vec u - \\vec v$.' : ''}</p>`;
+  } else if (m === 'escalar') {
+    const k = cK.valor, r = escalar(k, u);
+    esc.flecha(O, u, COLORES.u, { etiqueta: '\\vec u', opacidad: 0.55 });
+    esc.flecha(O, r, COLORES.r, { etiqueta: `${fmt(k)}\\,\\vec u`, grosor: 1.25 });
+    const nu = norma(u), ext = nu > 1e-9 ? u.map((c) => c / nu * 7) : null;
+    if (ext) esc.segmento(escalar(-1, ext), ext, COLORES.gris, { discontinuo: true, opacidad: 0.6 });
+    const sentido = k > 0 ? 'conserva el sentido de $\\vec u$' : k < 0 ? 'tiene sentido opuesto a $\\vec u$' : 'es el vector cero';
+    html = `<p>$$${fmt(k)}\\,\\vec u = ${fmt(k)}\\,${fmtVec(u)} = ${fmtVec(r)}$$</p>
+      <p>$$\\lVert ${fmt(k)}\\,\\vec u\\rVert = |${fmt(k)}|\\,\\lVert\\vec u\\rVert \\approx ${fmt(Math.abs(k))} \\times ${fmt(nu)} = ${fmt(Math.abs(k) * nu)}$$</p>
+      <p>El resultado está sobre la misma recta que $\\vec u$ (línea discontinua) y ${sentido}.</p>`;
+  } else {
+    const a = cA.valor, b = cB.valor, au = escalar(a, u), bv = escalar(b, v), r = suma(au, bv);
+    esc.flecha(O, u, COLORES.u, { etiqueta: '\\vec u', opacidad: 0.5 });
+    esc.flecha(O, v, COLORES.v, { etiqueta: '\\vec v', opacidad: 0.5 });
+    esc.flecha(O, au, COLORES.u, { etiqueta: `${fmt(a)}\\vec u`, grosor: 0.9 });
+    esc.flecha(au, r, COLORES.v, { etiqueta: `${fmt(b)}\\vec v`, grosor: 0.9 });
+    esc.flecha(O, r, COLORES.r, { etiqueta: 'a\\vec u+b\\vec v', grosor: 1.25 });
+    // plano generado por u y v (si no son paralelos)
+    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    if (norma(n) > 1e-6 && op.par) {
+      const t = 6;
+      esc.poligono([suma(escalar(t, u), escalar(t, v)), suma(escalar(-t, u), escalar(t, v)), suma(escalar(-t, u), escalar(-t, v)), suma(escalar(t, u), escalar(-t, v))].map((p) => { const k = 7 / Math.max(norma(u), norma(v)) / t; return escalar(k, p); }), COLORES.gris, 0.08);
+    }
+    html = `<p>$$${fmt(a)}\\,\\vec u + ${par(b)}\\,\\vec v = ${fmtVec(au)} + ${fmtVec(bv)} = ${fmtVec(r)}$$</p>
+      <p>Toda combinación lineal de $\\vec u$ y $\\vec v$ queda en el plano que pasa por el origen y los contiene (sombreado), siempre que $\\vec u$ y $\\vec v$ no sean paralelos.</p>`;
+  }
+  L.innerHTML = html; renderizar(L);
+}
+ajustar();
+
+montarEjercicios(document.getElementById('ejercicios'), g12, {
+  alVisualizar(vis) {
+    cU.valor = vis.u; cV.valor = vis.v;
+    if (vis.modo === 'comb') { cA.valor = vis.a; cB.valor = vis.b; }
+    modo.valor = vis.modo || 'suma';
+    esc.encuadrar(Math.max(norma(vis.u), norma(vis.v)) * (vis.modo === 'comb' ? 2 : 1.4));
+    document.getElementById('escena').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+});
+</script>
+</main>
+<footer class="creditos">
+  <div class="contenido">
+    <div>
+      <div class="autora">Mtra. Georgina Elizabeth Partida López</div>
+      <div>Universidad Autónoma de Nayarit</div>
+      <div><a href="mailto:gina.partida@uan.edu.mx">gina.partida@uan.edu.mx</a></div>
+      <div class="orcid"><svg width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><g fill="#fff"><rect x="70" y="105" width="20" height="95" rx="2"/><circle cx="80" cy="76" r="13"/><path d="M108 105h50c38 0 55 27 55 47.5 0 22.5-18 47.5-55 47.5h-50zm20 17v61h28c30 0 36-23 36-30.5 0-12-8-30.5-36-30.5z"/></g></svg> ORCID: <a href="https://orcid.org/0000-0001-5183-0846" rel="author">https://orcid.org/0000-0001-5183-0846</a></div>
+    </div>
+    <div class="licencia">
+      Material de apoyo para la unidad de aprendizaje <em>Geometría Analítica del Espacio</em> (CBIMAT-232).<br>
+      Contenido: licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">CC BY-NC-SA 4.0</a>. Código: licencia MIT.
+      Bibliotecas: <a href="https://threejs.org">three.js</a> y <a href="https://katex.org">KaTeX</a> (MIT).
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Práctica integradora · Vectores en el espacio</title>
+  <meta name="description" content="Práctica integradora con ejercicios aleatorios de vectores en el espacio y retroalimentación inmediata.">
+  <meta name="author" content="Mtra. Georgina Elizabeth Partida López, Universidad Autónoma de Nayarit">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="lib/katex/katex.min.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script defer src="lib/katex/katex.min.js"></script>
+  <script defer src="lib/katex/contrib/auto-render.min.js"></script>
+  <script type="importmap">
+  { "imports": { "three": "./lib/three/three.module.min.js", "three/addons/": "./lib/three/addons/" } }
+  </script>
+  <script type="module" src="js/pagina.js"></script>
+</head>
+<body>
+<header class="encabezado">
+  <a class="marca" href="index.html">Vectores en el espacio</a>
+  <div class="sub">Geometría Analítica del Espacio · Material interactivo</div>
+  <nav class="menu" aria-label="Secciones">
+      <a href="index.html">Inicio</a>
+      <a href="1-1-vectores.html">1.1 Vectores</a>
+      <a href="1-2-operaciones.html">1.2 Operaciones</a>
+      <a href="1-3-producto-escalar.html">1.3 Producto escalar</a>
+      <a href="1-4-producto-vectorial.html">1.4 Producto vectorial</a>
+      <a href="1-5-producto-mixto.html">1.5 Producto mixto</a>
+      <a href="practica.html" aria-current="page">Práctica</a>
+  </nav>
+</header>
+<main id="contenido">
+<noscript><p class="sin-js">Este material necesita JavaScript activado para mostrar las escenas 3D y los ejercicios.</p></noscript>
+<h1>Práctica integradora</h1>
+<p class="intro">Ejercicios aleatorios de todos los subtemas (1.1 a 1.5). Cada vez que pulses "Nuevo ejercicio" se generan datos distintos. Comprueba tu respuesta, revisa la solución paso a paso y visualiza los datos en la escena.</p>
+
+<div class="nota">
+  <p><strong>Sugerencia de uso.</strong> Resuelve primero en tu cuaderno. Después escribe el resultado y pulsa "Comprobar". El marcador cuenta sólo tu primer intento en cada ejercicio y se reinicia al cerrar el navegador.</p>
+</div>
+
+<div id="ejercicios"></div>
+
+<h2>Visualización del ejercicio</h2>
+<p>Pulsa "Ver en la escena 3D" en un ejercicio para dibujar aquí sus vectores o puntos.</p>
+<div class="laboratorio">
+  <div id="escena" aria-label="Escena 3D con los datos del ejercicio actual."></div>
+  <div class="panel"><div class="lectura" id="leyenda">Aún no hay datos dibujados.</div></div>
+</div>
+
+<div class="navegacion-pie">
+  <a href="1-5-producto-mixto.html">← 1.5 Producto mixto y volúmenes</a>
+  <a href="index.html">Inicio →</a>
+</div>
+
+<script type="module">
+import { Escena, COLORES } from './js/escena.js';
+import { fmtVec, norma, suma, escalar, cruz, renderizar } from './js/mate.js';
+import { montarEjercicios } from './js/ejercicios.js';
+import { todos } from './js/generadores.js';
+
+const esc = new Escena(document.getElementById('escena'));
+const O = [0, 0, 0];
+
+function visualizar(vis) {
+  esc.limpiar();
+  const ley = [];
+  let radio = 0;
+  const nom = { u: '\\vec u', v: '\\vec v', w: '\\vec w' };
+  const col = { u: COLORES.u, v: COLORES.v, w: COLORES.w };
+  for (const k of ['u', 'v', 'w']) {
+    if (!vis[k]) continue;
+    esc.flecha(O, vis[k], col[k], { etiqueta: nom[k] });
+    ley.push(`<p><span class="muestra" style="background:${col[k]}"></span> $${nom[k]} = ${fmtVec(vis[k])}$</p>`);
+    radio = Math.max(radio, norma(vis[k]));
+  }
+  if (vis.u && vis.v && !vis.w && !vis.modo && !vis.proy) {
+    const c = cruz(vis.u, vis.v);
+    if (norma(c) > 1e-9) esc.poligono([O, vis.u, suma(vis.u, vis.v), vis.v], COLORES.p, 0.15);
+  }
+  if (vis.modo === 'suma' || vis.modo === 'resta') {
+    const r = vis.modo === 'suma' ? suma(vis.u, vis.v) : suma(vis.u, escalar(-1, vis.v));
+    esc.flecha(O, r, COLORES.r, { etiqueta: vis.modo === 'suma' ? '\\vec u+\\vec v' : '\\vec u-\\vec v' });
+    radio = Math.max(radio, norma(r));
+  }
+  if (vis.modo === 'comb') {
+    const r = suma(escalar(vis.a, vis.u), escalar(vis.b, vis.v));
+    esc.flecha(O, r, COLORES.r, { etiqueta: `${vis.a}\\vec u ${vis.b < 0 ? '' : '+'}${vis.b}\\vec v` });
+    radio = Math.max(radio, norma(r));
+  }
+  if (vis.u && vis.v && vis.w) esc.paralelepipedo(O, vis.u, vis.v, vis.w, '#0b5cad', 0.08);
+  const ptos = ['A', 'B', 'C', 'D'].filter((p) => vis[p]);
+  const colP = { A: COLORES.p, B: COLORES.v, C: COLORES.w, D: COLORES.r };
+  for (const p of ptos) {
+    esc.punto(vis[p], colP[p], p);
+    ley.push(`<p><span class="muestra" style="background:${colP[p]}"></span> $${p}${fmtVec(vis[p])}$</p>`);
+    radio = Math.max(radio, norma(vis[p]));
+  }
+  if (ptos.length === 2) esc.flecha(vis.A, vis.B, COLORES.u, { etiqueta: '\\overrightarrow{AB}' });
+  if (ptos.length === 3) esc.poligono([vis.A, vis.B, vis.C], COLORES.p, 0.3);
+  if (ptos.length >= 3) for (let i = 0; i < ptos.length; i++) for (let j = i + 1; j < ptos.length; j++) esc.segmento(vis[ptos[i]], vis[ptos[j]], COLORES.oscuro);
+  if (ptos.length === 4) [[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]].forEach((t) => esc.poligono(t.map((i) => vis[ptos[i]]), COLORES.r, 0.15));
+  const L = document.getElementById('leyenda');
+  L.innerHTML = ley.join('');
+  renderizar(L);
+  esc.encuadrar(radio * 1.2);
+  document.getElementById('escena').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+montarEjercicios(document.getElementById('ejercicios'), todos, { alVisualizar: visualizar });
+</script>
+</main>
+<footer class="creditos">
+  <div class="contenido">
+    <div>
+      <div class="autora">Mtra. Georgina Elizabeth Partida López</div>
+      <div>Universidad Autónoma de Nayarit</div>
+      <div><a href="mailto:gina.partida@uan.edu.mx">gina.partida@uan.edu.mx</a></div>
+      <div class="orcid"><svg width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><g fill="#fff"><rect x="70" y="105" width="20" height="95" rx="2"/><circle cx="80" cy="76" r="13"/><path d="M108 105h50c38 0 55 27 55 47.5 0 22.5-18 47.5-55 47.5h-50zm20 17v61h28c30 0 36-23 36-30.5 0-12-8-30.5-36-30.5z"/></g></svg> ORCID: <a href="https://orcid.org/0000-0001-5183-0846" rel="author">https://orcid.org/0000-0001-5183-0846</a></div>
+    </div>
+    <div class="licencia">
+      Material de apoyo para la unidad de aprendizaje <em>Geometría Analítica del Espacio</em> (CBIMAT-232).<br>
+      Contenido: licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">CC BY-NC-SA 4.0</a>. Código: licencia MIT.
+      Bibliotecas: <a href="https://threejs.org">three.js</a> y <a href="https://katex.org">KaTeX</a> (MIT).
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Si utiliza este material, por favor cítelo como se indica."
+title: "Vectores en el espacio: material interactivo para Geometría Analítica del Espacio"
+type: software
+authors:
+  - family-names: "Partida López"
+    given-names: "Georgina Elizabeth"
+    email: "gina.partida@uan.edu.mx"
+    affiliation: "Universidad Autónoma de Nayarit"
+    orcid: "https://orcid.org/0000-0001-5183-0846"
+repository-code: "https://github.com/gina26-pl/vectores-3d"
+url: "https://gina26-pl.github.io/vectores-3d/"
+license: CC-BY-NC-SA-4.0
+date-released: "2026-12-08"
+keywords:
+  - vectores
+  - geometría analítica
+  - espacio tridimensional
+  - recurso educativo abierto
+  - matemática educativa

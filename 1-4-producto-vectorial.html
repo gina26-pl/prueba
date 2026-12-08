@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.4 Producto vectorial · Vectores en el espacio</title>
+  <meta name="description" content="Producto vectorial (producto cruz) en el espacio: definición por determinante, propiedades, regla de la mano derecha y área del paralelogramo.">
+  <meta name="author" content="Mtra. Georgina Elizabeth Partida López, Universidad Autónoma de Nayarit">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="lib/katex/katex.min.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script defer src="lib/katex/katex.min.js"></script>
+  <script defer src="lib/katex/contrib/auto-render.min.js"></script>
+  <script type="importmap">
+  { "imports": { "three": "./lib/three/three.module.min.js", "three/addons/": "./lib/three/addons/" } }
+  </script>
+  <script type="module" src="js/pagina.js"></script>
+</head>
+<body>
+<header class="encabezado">
+  <a class="marca" href="index.html">Vectores en el espacio</a>
+  <div class="sub">Geometría Analítica del Espacio · Material interactivo</div>
+  <nav class="menu" aria-label="Secciones">
+      <a href="index.html">Inicio</a>
+      <a href="1-1-vectores.html">1.1 Vectores</a>
+      <a href="1-2-operaciones.html">1.2 Operaciones</a>
+      <a href="1-3-producto-escalar.html">1.3 Producto escalar</a>
+      <a href="1-4-producto-vectorial.html" aria-current="page">1.4 Producto vectorial</a>
+      <a href="1-5-producto-mixto.html">1.5 Producto mixto</a>
+      <a href="practica.html">Práctica</a>
+  </nav>
+</header>
+<main id="contenido">
+<noscript><p class="sin-js">Este material necesita JavaScript activado para mostrar las escenas 3D y los ejercicios.</p></noscript>
+<h1>1.4 Producto vectorial</h1>
+<p class="intro">Propiedades e interpretación geométrica. A diferencia del producto escalar, el producto vectorial de dos vectores es otro vector, perpendicular a ambos.</p>
+
+<h2>Definición</h2>
+<div class="definicion">
+  <p>El <strong>producto vectorial</strong> (o producto cruz) de $\vec u = (u_1,u_2,u_3)$ y $\vec v = (v_1,v_2,v_3)$ es</p>
+  $$\vec u\times\vec v = \begin{vmatrix} \hat\imath & \hat\jmath & \hat k \\ u_1 & u_2 & u_3 \\ v_1 & v_2 & v_3 \end{vmatrix} = (u_2v_3 - u_3v_2)\,\hat\imath - (u_1v_3 - u_3v_1)\,\hat\jmath + (u_1v_2 - u_2v_1)\,\hat k.$$
+</div>
+
+<h2>Interpretación geométrica</h2>
+<div class="tarjeta">
+  <ul>
+    <li><strong>Dirección:</strong> $\vec u\times\vec v$ es perpendicular a $\vec u$ y a $\vec v$; es decir, normal al plano que generan.</li>
+    <li><strong>Sentido:</strong> lo da la <em>regla de la mano derecha</em>: si los dedos de la mano derecha giran de $\vec u$ hacia $\vec v$ por el ángulo menor, el pulgar apunta en el sentido de $\vec u\times\vec v$.</li>
+    <li><strong>Magnitud:</strong> $\lVert\vec u\times\vec v\rVert = \lVert\vec u\rVert\,\lVert\vec v\rVert\sin\theta$, que es el <strong>área del paralelogramo</strong> determinado por $\vec u$ y $\vec v$. El triángulo correspondiente tiene la mitad de esa área.</li>
+  </ul>
+</div>
+
+<div class="laboratorio">
+  <div id="escena" aria-label="Escena 3D: dos vectores, su producto vectorial y el paralelogramo que determinan."></div>
+  <div class="panel" id="panel"></div>
+</div>
+<div class="lectura" id="lectura" aria-live="polite"></div>
+
+<div class="explora">
+  <h3>Para explorar</h3>
+  <ol>
+    <li>Activa "Mostrar v × u". ¿Qué relación tiene con $\vec u\times\vec v$? Explícala con la regla de la mano derecha.</li>
+    <li>Haz $\vec v$ paralelo a $\vec u$ (por ejemplo, $\vec v = 2\vec u$). ¿Qué le pasa al paralelogramo y al producto vectorial?</li>
+    <li>Pon $\vec u = \hat\imath$ y $\vec v = \hat\jmath$. ¿Qué obtienes? Prueba también $\hat\jmath\times\hat k$ y $\hat k\times\hat\imath$.</li>
+    <li>Gira la escena con el botón "Plano" adecuado hasta ver $\vec u$ y $\vec v$ de frente. ¿Hacia dónde apunta $\vec u\times\vec v$?</li>
+  </ol>
+</div>
+
+<h2>Propiedades</h2>
+<div class="tarjeta">
+  <table class="tabla">
+    <tr><th>Propiedad</th><th>Enunciado</th></tr>
+    <tr><td>Anticonmutativa</td><td>$\vec v\times\vec u = -(\vec u\times\vec v)$</td></tr>
+    <tr><td>Vector consigo mismo</td><td>$\vec u\times\vec u = \vec 0$</td></tr>
+    <tr><td>Criterio de paralelismo</td><td>$\vec u \parallel \vec v \iff \vec u\times\vec v = \vec 0$ (para vectores no nulos)</td></tr>
+    <tr><td>Distributiva</td><td>$\vec u\times(\vec v + \vec w) = \vec u\times\vec v + \vec u\times\vec w$</td></tr>
+    <tr><td>Escalares</td><td>$(k\vec u)\times\vec v = k(\vec u\times\vec v) = \vec u\times(k\vec v)$</td></tr>
+    <tr><td>Ortogonalidad</td><td>$(\vec u\times\vec v)\cdot\vec u = (\vec u\times\vec v)\cdot\vec v = 0$</td></tr>
+    <tr><td>Vectores canónicos</td><td>$\hat\imath\times\hat\jmath = \hat k,\quad \hat\jmath\times\hat k = \hat\imath,\quad \hat k\times\hat\imath = \hat\jmath$</td></tr>
+    <tr><td>No es asociativo</td><td>En general $(\vec u\times\vec v)\times\vec w \ne \vec u\times(\vec v\times\vec w)$</td></tr>
+  </table>
+</div>
+<div class="nota">
+  <p><strong>Conexión con el programa.</strong> Los números directores de una recta perpendicular a dos rectas con números directores $[a_1,b_1,c_1]$ y $[a_2,b_2,c_2]$ son</p>
+  $$\left[\ \begin{vmatrix} b_1 & c_1 \\ b_2 & c_2 \end{vmatrix},\ \begin{vmatrix} c_1 & a_1 \\ c_2 & a_2 \end{vmatrix},\ \begin{vmatrix} a_1 & b_1 \\ a_2 & b_2 \end{vmatrix}\ \right],$$
+  <p>que son precisamente las componentes del producto vectorial de sus vectores directores.</p>
+</div>
+
+<h2>Ejercicios</h2>
+<div id="ejercicios"></div>
+
+<div class="navegacion-pie">
+  <a href="1-3-producto-escalar.html">← 1.3 Producto escalar</a>
+  <a href="1-5-producto-mixto.html">1.5 Producto mixto y volúmenes →</a>
+</div>
+
+<script type="module">
+import { Escena, COLORES } from './js/escena.js';
+import { controlVector, casillas } from './js/controles.js';
+import { fmt, par, fmtVec, fmtRaiz, norma, norma2, punto, cruz, suma, escalar, resta, anguloGrados, renderizar } from './js/mate.js';
+import { montarEjercicios } from './js/ejercicios.js';
+import { g14 } from './js/generadores.js';
+
+const esc = new Escena(document.getElementById('escena'), { rango: 6 });
+const panel = document.getElementById('panel');
+const cU = controlVector(panel, { titulo: '\\vec u', color: COLORES.u, valor: [2, 0, 0], min: -4, max: 4 }, dibujar);
+const cV = controlVector(panel, { titulo: '\\vec v', color: COLORES.v, valor: [1, 2, 0], min: -4, max: 4 }, dibujar);
+const op = casillas(panel, [['par', 'Paralelogramo', true], ['vxu', 'Mostrar v × u', false], ['ang', 'Ángulo θ', false]], dibujar);
+let origenVis = null; // para el triángulo de los ejercicios
+
+function dibujar() {
+  const u = cU.valor, v = cV.valor, O = origenVis || [0, 0, 0];
+  const c = cruz(u, v), a = norma(c);
+  esc.limpiar();
+  const fin = (w) => suma(O, w);
+  if (op.par) {
+    esc.poligono([O, fin(u), fin(suma(u, v)), fin(v)], COLORES.p, 0.28);
+    esc.segmento(fin(u), fin(suma(u, v)), COLORES.p, { discontinuo: true });
+    esc.segmento(fin(v), fin(suma(u, v)), COLORES.p, { discontinuo: true });
+  }
+  esc.flecha(O, fin(u), COLORES.u, { etiqueta: '\\vec u' });
+  esc.flecha(O, fin(v), COLORES.v, { etiqueta: '\\vec v' });
+  if (op.ang && norma(u) > 1e-9 && norma(v) > 1e-9) esc.arco(O, u, v, 0.9, '#444', '\\theta');
+  if (a > 1e-9) esc.flecha(O, fin(c), COLORES.r, { etiqueta: '\\vec u\\times\\vec v', grosor: 1.25 });
+  if (op.vxu && a > 1e-9) esc.flecha(O, fin(escalar(-1, c)), COLORES.w, { etiqueta: '\\vec v\\times\\vec u', grosor: 1.0 });
+  const L = document.getElementById('lectura');
+  const th = anguloGrados(u, v);
+  let html = `<p>$$\\vec u\\times\\vec v = \\begin{vmatrix} \\hat\\imath & \\hat\\jmath & \\hat k \\\\ ${u.map((x) => fmt(x)).join(' & ')} \\\\ ${v.map((x) => fmt(x)).join(' & ')} \\end{vmatrix} = ${fmtVec(c)}$$</p>
+    <p>$$\\text{Área del paralelogramo} = \\lVert\\vec u\\times\\vec v\\rVert = ${fmtRaiz(norma2(c)).latex}$$</p>`;
+  if (isFinite(th)) {
+    html += `<p>$$\\lVert\\vec u\\rVert\\,\\lVert\\vec v\\rVert\\sin\\theta \\approx ${fmt(norma(u), 3)}\\cdot ${fmt(norma(v), 3)}\\cdot\\sin(${fmt(th, 2)}^\\circ) \\approx ${fmt(norma(u) * norma(v) * Math.sin(th * Math.PI / 180), 3)}$$</p>`;
+  }
+  html += `<p>Comprobación de perpendicularidad: $(\\vec u\\times\\vec v)\\cdot\\vec u = ${fmt(punto(c, u))}$, $\\;(\\vec u\\times\\vec v)\\cdot\\vec v = ${fmt(punto(c, v))}$.</p>`;
+  if (a < 1e-9) html += '<p><span class="etiqueta-estado estado-aviso">El producto es el vector cero</span> Los vectores son paralelos (o alguno es nulo): el paralelogramo degenera en un segmento.</p>';
+  L.innerHTML = html; renderizar(L);
+  if (a > 1e-9) {
+    const m = Math.max(norma(u), norma(v), a);
+    if (m > esc.rango * 1.1) esc.encuadrar(m);
+  }
+}
+dibujar();
+
+montarEjercicios(document.getElementById('ejercicios'), g14, {
+  alVisualizar(vis) {
+    if (vis.A) { origenVis = vis.A; cU.valor = resta(vis.B, vis.A); cV.valor = resta(vis.C, vis.A); }
+    else { origenVis = null; cU.valor = vis.u; cV.valor = vis.v; }
+    dibujar();
+    esc.encuadrar(Math.max(norma(cU.valor), norma(cV.valor), norma(cruz(cU.valor, cV.valor))) + (origenVis ? norma(origenVis) : 0));
+    document.getElementById('escena').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+});
+// Al mover los controles a mano, el paralelogramo vuelve al origen
+document.getElementById('panel').addEventListener('input', () => { if (origenVis) { origenVis = null; dibujar(); } });
+</script>
+</main>
+<footer class="creditos">
+  <div class="contenido">
+    <div>
+      <div class="autora">Mtra. Georgina Elizabeth Partida López</div>
+      <div>Universidad Autónoma de Nayarit</div>
+      <div><a href="mailto:gina.partida@uan.edu.mx">gina.partida@uan.edu.mx</a></div>
+      <div class="orcid"><svg width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><g fill="#fff"><rect x="70" y="105" width="20" height="95" rx="2"/><circle cx="80" cy="76" r="13"/><path d="M108 105h50c38 0 55 27 55 47.5 0 22.5-18 47.5-55 47.5h-50zm20 17v61h28c30 0 36-23 36-30.5 0-12-8-30.5-36-30.5z"/></g></svg> ORCID: <a href="https://orcid.org/0000-0001-5183-0846" rel="author">https://orcid.org/0000-0001-5183-0846</a></div>
+    </div>
+    <div class="licencia">
+      Material de apoyo para la unidad de aprendizaje <em>Geometría Analítica del Espacio</em> (CBIMAT-232).<br>
+      Contenido: licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">CC BY-NC-SA 4.0</a>. Código: licencia MIT.
+      Bibliotecas: <a href="https://threejs.org">three.js</a> y <a href="https://katex.org">KaTeX</a> (MIT).
+    </div>
+  </div>
+</footer>
+</body>
+</html>

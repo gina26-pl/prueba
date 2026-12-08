@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.5 Producto mixto y volúmenes · Vectores en el espacio</title>
+  <meta name="description" content="Producto mixto (triple producto escalar) en el espacio: cálculo por determinante, volumen del paralelepípedo y del tetraedro, y coplanaridad.">
+  <meta name="author" content="Mtra. Georgina Elizabeth Partida López, Universidad Autónoma de Nayarit">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="lib/katex/katex.min.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script defer src="lib/katex/katex.min.js"></script>
+  <script defer src="lib/katex/contrib/auto-render.min.js"></script>
+  <script type="importmap">
+  { "imports": { "three": "./lib/three/three.module.min.js", "three/addons/": "./lib/three/addons/" } }
+  </script>
+  <script type="module" src="js/pagina.js"></script>
+</head>
+<body>
+<header class="encabezado">
+  <a class="marca" href="index.html">Vectores en el espacio</a>
+  <div class="sub">Geometría Analítica del Espacio · Material interactivo</div>
+  <nav class="menu" aria-label="Secciones">
+      <a href="index.html">Inicio</a>
+      <a href="1-1-vectores.html">1.1 Vectores</a>
+      <a href="1-2-operaciones.html">1.2 Operaciones</a>
+      <a href="1-3-producto-escalar.html">1.3 Producto escalar</a>
+      <a href="1-4-producto-vectorial.html">1.4 Producto vectorial</a>
+      <a href="1-5-producto-mixto.html" aria-current="page">1.5 Producto mixto</a>
+      <a href="practica.html">Práctica</a>
+  </nav>
+</header>
+<main id="contenido">
+<noscript><p class="sin-js">Este material necesita JavaScript activado para mostrar las escenas 3D y los ejercicios.</p></noscript>
+<h1>1.5 Producto mixto y cálculo de volúmenes</h1>
+<p class="intro">El producto mixto combina el producto vectorial y el escalar. Su valor absoluto es el volumen del paralelepípedo generado por tres vectores.</p>
+
+<h2>Definición</h2>
+<div class="definicion">
+  <p>El <strong>producto mixto</strong> (o triple producto escalar) de $\vec u$, $\vec v$ y $\vec w$ es el número</p>
+  $$[\vec u,\vec v,\vec w] = \vec u\cdot(\vec v\times\vec w) = \begin{vmatrix} u_1 & u_2 & u_3 \\ v_1 & v_2 & v_3 \\ w_1 & w_2 & w_3 \end{vmatrix}.$$
+</div>
+
+<h2>Interpretación geométrica</h2>
+<div class="tarjeta">
+  <p>El área de la base del paralelepípedo es $\lVert\vec v\times\vec w\rVert$ y su altura es la componente de $\vec u$ en la dirección de $\vec v\times\vec w$, en valor absoluto. Por eso</p>
+  $$V_{\text{paralelepípedo}} = \lVert\vec v\times\vec w\rVert\cdot\left|\operatorname{comp}_{\vec v\times\vec w}\vec u\right| = \left|\vec u\cdot(\vec v\times\vec w)\right|, \qquad V_{\text{tetraedro}} = \tfrac16\left|\vec u\cdot(\vec v\times\vec w)\right|.$$
+  <p>El <strong>signo</strong> indica la orientación: es positivo si $(\vec u,\vec v,\vec w)$ es una terna derecha (como $\hat\imath,\hat\jmath,\hat k$) y negativo si es izquierda.</p>
+  <p>Tres vectores son <strong>coplanares</strong> si y sólo si $[\vec u,\vec v,\vec w] = 0$.</p>
+</div>
+
+<div class="laboratorio">
+  <div id="escena" aria-label="Escena 3D: tres vectores y el paralelepípedo que generan."></div>
+  <div class="panel" id="panel"></div>
+</div>
+<div class="lectura" id="lectura" aria-live="polite"></div>
+
+<div class="explora">
+  <h3>Para explorar</h3>
+  <ol>
+    <li>Activa la altura. Mueve $\vec u$ en una dirección paralela a la base (sumándole múltiplos de $\vec v$ o $\vec w$). ¿Cambia el volumen? ¿Por qué?</li>
+    <li>Intercambia dos de los vectores con el botón. ¿Qué le pasa al signo del producto mixto? Relaciónalo con una propiedad de los determinantes.</li>
+    <li>Busca un $\vec w$ que haga cero el volumen sin que sea paralelo a $\vec u$ ni a $\vec v$. ¿Qué tienen en común los tres vectores?</li>
+  </ol>
+</div>
+
+<h2>Propiedades</h2>
+<div class="tarjeta">
+  <table class="tabla">
+    <tr><th>Propiedad</th><th>Enunciado</th></tr>
+    <tr><td>Permutación cíclica</td><td>$\vec u\cdot(\vec v\times\vec w) = \vec v\cdot(\vec w\times\vec u) = \vec w\cdot(\vec u\times\vec v)$</td></tr>
+    <tr><td>Intercambio de dos vectores</td><td>Cambia el signo: $\vec u\cdot(\vec w\times\vec v) = -\,\vec u\cdot(\vec v\times\vec w)$</td></tr>
+    <tr><td>Intercambio de operaciones</td><td>$\vec u\cdot(\vec v\times\vec w) = (\vec u\times\vec v)\cdot\vec w$</td></tr>
+    <tr><td>Vector repetido</td><td>$[\vec u,\vec u,\vec w] = 0$</td></tr>
+    <tr><td>Coplanaridad</td><td>$\vec u,\vec v,\vec w$ coplanares $\iff [\vec u,\vec v,\vec w] = 0$</td></tr>
+  </table>
+</div>
+
+<h2>Ejercicios</h2>
+<div id="ejercicios"></div>
+
+<div class="navegacion-pie">
+  <a href="1-4-producto-vectorial.html">← 1.4 Producto vectorial</a>
+  <a href="practica.html">Práctica integradora →</a>
+</div>
+
+<script type="module">
+import { Escena, COLORES } from './js/escena.js';
+import { controlVector, casillas, boton } from './js/controles.js';
+import { fmt, fmtVec, fmtRaiz, norma, norma2, punto, cruz, mixto, suma, resta, escalar, renderizar } from './js/mate.js';
+import { montarEjercicios } from './js/ejercicios.js';
+import { g15 } from './js/generadores.js';
+
+const esc = new Escena(document.getElementById('escena'));
+const panel = document.getElementById('panel');
+const cU = controlVector(panel, { titulo: '\\vec u', color: COLORES.u, valor: [1, 1, 3], min: -4, max: 4 }, dibujar);
+const cV = controlVector(panel, { titulo: '\\vec v', color: COLORES.v, valor: [3, 0, 0], min: -4, max: 4 }, dibujar);
+const cW = controlVector(panel, { titulo: '\\vec w', color: COLORES.w, valor: [1, 3, 0], min: -4, max: 4 }, dibujar);
+const op = casillas(panel, [['caja', 'Paralelepípedo', true], ['tet', 'Tetraedro', false], ['vxw', 'Mostrar v × w', true], ['alt', 'Altura', false]], dibujar);
+const fila = document.createElement('div'); fila.className = 'botones'; panel.appendChild(fila);
+boton(fila, 'Intercambiar v y w', () => { const t = cV.valor; cV.valor = cW.valor; cW.valor = t; origenVis = null; dibujar(); });
+let origenVis = null;
+
+function dibujar() {
+  const u = cU.valor, v = cV.valor, w = cW.valor, O = origenVis || [0, 0, 0];
+  const f = (x) => suma(O, x);
+  const vw = cruz(v, w), m = punto(u, vw), base = norma(vw);
+  esc.limpiar();
+  if (op.caja) {
+    esc.paralelepipedo(O, u, v, w, '#0b5cad', 0.08);
+    esc.poligono([O, f(v), f(suma(v, w)), f(w)], COLORES.p, 0.3); // base
+  }
+  if (op.tet) {
+    const P = [O, f(u), f(v), f(w)];
+    [[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]].forEach((t) => esc.poligono(t.map((i) => P[i]), COLORES.r, 0.22));
+    [[1, 2], [1, 3], [2, 3]].forEach(([a, b]) => esc.segmento(P[a], P[b], COLORES.r));
+  }
+  esc.flecha(O, f(u), COLORES.u, { etiqueta: '\\vec u' });
+  esc.flecha(O, f(v), COLORES.v, { etiqueta: '\\vec v' });
+  esc.flecha(O, f(w), COLORES.w, { etiqueta: '\\vec w' });
+  if (op.vxw && base > 1e-9) esc.flecha(O, f(vw), COLORES.r, { etiqueta: '\\vec v\\times\\vec w', grosor: 0.9, opacidad: 0.8 });
+  if (op.alt && base > 1e-9) {
+    const h = escalar(m / (base * base), vw); // componente de u normal a la base
+    const pie = resta(u, h);
+    esc.segmento(f(pie), f(u), '#111', { discontinuo: true });
+    esc.punto(f(pie), '#111');
+    esc.etiqueta(f(suma(pie, escalar(0.5, h))), 'h', '#111');
+  }
+  const L = document.getElementById('lectura');
+  const orient = m > 0 ? '<span class="etiqueta-estado estado-info">Terna derecha (producto positivo)</span>'
+    : m < 0 ? '<span class="etiqueta-estado estado-aviso">Terna izquierda (producto negativo)</span>'
+    : '<span class="etiqueta-estado estado-ok">Coplanares: volumen cero</span>';
+  let html = `<p>$$[\\vec u,\\vec v,\\vec w] = \\begin{vmatrix} ${u.map((x) => fmt(x)).join(' & ')} \\\\ ${v.map((x) => fmt(x)).join(' & ')} \\\\ ${w.map((x) => fmt(x)).join(' & ')} \\end{vmatrix} = ${fmt(m, 3)}$$</p>
+    <p>$$\\vec v\\times\\vec w = ${fmtVec(vw)}, \\qquad \\text{Área de la base} = \\lVert\\vec v\\times\\vec w\\rVert = ${fmtRaiz(norma2(vw)).latex}$$</p>`;
+  if (base > 1e-9) html += `<p>$$h = \\frac{|\\vec u\\cdot(\\vec v\\times\\vec w)|}{\\lVert\\vec v\\times\\vec w\\rVert} \\approx ${fmt(Math.abs(m) / base, 3)}$$</p>`;
+  html += `<p>$$V_{\\text{paralelepípedo}} = |${fmt(m, 3)}| = ${fmt(Math.abs(m), 3)}\\ \\text{u}^3, \\qquad V_{\\text{tetraedro}} = \\tfrac16\\,|${fmt(m, 3)}| \\approx ${fmt(Math.abs(m) / 6, 3)}\\ \\text{u}^3$$</p><p>${orient}</p>`;
+  L.innerHTML = html; renderizar(L);
+}
+dibujar();
+
+montarEjercicios(document.getElementById('ejercicios'), g15, {
+  alVisualizar(vis) {
+    if (vis.A) { origenVis = vis.A; cU.valor = resta(vis.B, vis.A); cV.valor = resta(vis.C, vis.A); cW.valor = resta(vis.D, vis.A); }
+    else { origenVis = null; cU.valor = vis.u; cV.valor = vis.v; cW.valor = vis.w; }
+    dibujar();
+    const r = norma(cU.valor) + norma(cV.valor) + norma(cW.valor);
+    esc.encuadrar(r * 0.8 + (origenVis ? norma(origenVis) : 0));
+    document.getElementById('escena').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+});
+document.getElementById('panel').addEventListener('input', () => { if (origenVis) { origenVis = null; dibujar(); } });
+</script>
+</main>
+<footer class="creditos">
+  <div class="contenido">
+    <div>
+      <div class="autora">Mtra. Georgina Elizabeth Partida López</div>
+      <div>Universidad Autónoma de Nayarit</div>
+      <div><a href="mailto:gina.partida@uan.edu.mx">gina.partida@uan.edu.mx</a></div>
+      <div class="orcid"><svg width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><g fill="#fff"><rect x="70" y="105" width="20" height="95" rx="2"/><circle cx="80" cy="76" r="13"/><path d="M108 105h50c38 0 55 27 55 47.5 0 22.5-18 47.5-55 47.5h-50zm20 17v61h28c30 0 36-23 36-30.5 0-12-8-30.5-36-30.5z"/></g></svg> ORCID: <a href="https://orcid.org/0000-0001-5183-0846" rel="author">https://orcid.org/0000-0001-5183-0846</a></div>
+    </div>
+    <div class="licencia">
+      Material de apoyo para la unidad de aprendizaje <em>Geometría Analítica del Espacio</em> (CBIMAT-232).<br>
+      Contenido: licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">CC BY-NC-SA 4.0</a>. Código: licencia MIT.
+      Bibliotecas: <a href="https://threejs.org">three.js</a> y <a href="https://katex.org">KaTeX</a> (MIT).
+    </div>
+  </div>
+</footer>
+</body>
+</html>

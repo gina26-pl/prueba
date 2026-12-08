@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.3 Producto escalar · Vectores en el espacio</title>
+  <meta name="description" content="Producto escalar (producto punto) en el espacio: propiedades, ángulo entre vectores, ortogonalidad y proyecciones.">
+  <meta name="author" content="Mtra. Georgina Elizabeth Partida López, Universidad Autónoma de Nayarit">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="lib/katex/katex.min.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script defer src="lib/katex/katex.min.js"></script>
+  <script defer src="lib/katex/contrib/auto-render.min.js"></script>
+  <script type="importmap">
+  { "imports": { "three": "./lib/three/three.module.min.js", "three/addons/": "./lib/three/addons/" } }
+  </script>
+  <script type="module" src="js/pagina.js"></script>
+</head>
+<body>
+<header class="encabezado">
+  <a class="marca" href="index.html">Vectores en el espacio</a>
+  <div class="sub">Geometría Analítica del Espacio · Material interactivo</div>
+  <nav class="menu" aria-label="Secciones">
+      <a href="index.html">Inicio</a>
+      <a href="1-1-vectores.html">1.1 Vectores</a>
+      <a href="1-2-operaciones.html">1.2 Operaciones</a>
+      <a href="1-3-producto-escalar.html" aria-current="page">1.3 Producto escalar</a>
+      <a href="1-4-producto-vectorial.html">1.4 Producto vectorial</a>
+      <a href="1-5-producto-mixto.html">1.5 Producto mixto</a>
+      <a href="practica.html">Práctica</a>
+  </nav>
+</header>
+<main id="contenido">
+<noscript><p class="sin-js">Este material necesita JavaScript activado para mostrar las escenas 3D y los ejercicios.</p></noscript>
+<h1>1.3 Producto escalar</h1>
+<p class="intro">Propiedades, ángulo entre vectores y ortogonalidad. El producto escalar convierte dos vectores en un número que mide cuánto "apunta" uno en la dirección del otro.</p>
+
+<h2>Definición</h2>
+<div class="definicion">
+  <p>El <strong>producto escalar</strong> (o producto punto) de $\vec u = (u_1,u_2,u_3)$ y $\vec v = (v_1,v_2,v_3)$ es el número real</p>
+  $$\vec u\cdot\vec v = u_1v_1 + u_2v_2 + u_3v_3.$$
+  <p>Si $\theta\in[0^\circ,180^\circ]$ es el ángulo entre $\vec u$ y $\vec v$ (no nulos), entonces</p>
+  $$\vec u\cdot\vec v = \lVert\vec u\rVert\,\lVert\vec v\rVert\cos\theta \qquad\Longrightarrow\qquad \cos\theta = \frac{\vec u\cdot\vec v}{\lVert\vec u\rVert\,\lVert\vec v\rVert}.$$
+</div>
+
+<div class="laboratorio">
+  <div id="escena" aria-label="Escena 3D: dos vectores, el ángulo entre ellos y la proyección."></div>
+  <div class="panel" id="panel"></div>
+</div>
+<div class="lectura" id="lectura" aria-live="polite"></div>
+
+<div class="explora">
+  <h3>Para explorar</h3>
+  <ol>
+    <li>Busca tres vectores $\vec v$ ortogonales a $\vec u = (2, 1, -2)$ que no sean paralelos entre sí. ¿Dónde están todos los vectores ortogonales a $\vec u$?</li>
+    <li>Observa el signo de $\vec u\cdot\vec v$ mientras el ángulo pasa de agudo a obtuso. ¿Qué relación hay entre ese signo y el sentido de la proyección?</li>
+    <li>Duplica $\vec v$ (multiplica sus componentes por 2). ¿Cambia el ángulo? ¿Cambia el producto escalar? ¿Cambia el vector proyección?</li>
+  </ol>
+</div>
+
+<h2>Propiedades</h2>
+<div class="tarjeta">
+  <table class="tabla">
+    <tr><th>Propiedad</th><th>Enunciado</th></tr>
+    <tr><td>Conmutativa</td><td>$\vec u\cdot\vec v = \vec v\cdot\vec u$</td></tr>
+    <tr><td>Distributiva</td><td>$\vec u\cdot(\vec v + \vec w) = \vec u\cdot\vec v + \vec u\cdot\vec w$</td></tr>
+    <tr><td>Homogeneidad</td><td>$(k\vec u)\cdot\vec v = k(\vec u\cdot\vec v) = \vec u\cdot(k\vec v)$</td></tr>
+    <tr><td>Relación con la norma</td><td>$\vec u\cdot\vec u = \lVert\vec u\rVert^2 \ge 0$, con igualdad sólo si $\vec u = \vec 0$</td></tr>
+    <tr><td>Desigualdad de Cauchy-Schwarz</td><td>$|\vec u\cdot\vec v| \le \lVert\vec u\rVert\,\lVert\vec v\rVert$</td></tr>
+  </table>
+</div>
+
+<h2>Ortogonalidad y proyecciones</h2>
+<div class="definicion">
+  <p>Dos vectores no nulos son <strong>ortogonales</strong> ($\vec u\perp\vec v$) si y sólo si $\vec u\cdot\vec v = 0$, es decir, si $\theta = 90^\circ$.</p>
+  <p>La <strong>componente escalar</strong> de $\vec u$ sobre $\vec v$ y el <strong>vector proyección</strong> son</p>
+  $$\operatorname{comp}_{\vec v}\vec u = \frac{\vec u\cdot\vec v}{\lVert\vec v\rVert}, \qquad \operatorname{proy}_{\vec v}\vec u = \frac{\vec u\cdot\vec v}{\lVert\vec v\rVert^2}\,\vec v.$$
+  <p>El vector $\vec u - \operatorname{proy}_{\vec v}\vec u$ es ortogonal a $\vec v$: así se descompone $\vec u$ en una parte paralela y otra perpendicular a $\vec v$.</p>
+</div>
+<div class="nota">
+  <p><strong>Conexión con el programa.</strong> Si $\vec u$ y $\vec v$ son vectores directores de dos rectas dirigidas con cosenos directores $(\cos\alpha_1,\cos\beta_1,\cos\gamma_1)$ y $(\cos\alpha_2,\cos\beta_2,\cos\gamma_2)$, el ángulo entre las rectas cumple</p>
+  $$\cos\theta = \cos\alpha_1\cos\alpha_2 + \cos\beta_1\cos\beta_2 + \cos\gamma_1\cos\gamma_2,$$
+  <p>que es exactamente el producto escalar de los dos vectores unitarios. Las rectas son perpendiculares si $a_1a_2 + b_1b_2 + c_1c_2 = 0$ para sus números directores.</p>
+</div>
+
+<h2>Ejercicios</h2>
+<div id="ejercicios"></div>
+
+<div class="navegacion-pie">
+  <a href="1-2-operaciones.html">← 1.2 Operaciones con vectores</a>
+  <a href="1-4-producto-vectorial.html">1.4 Producto vectorial →</a>
+</div>
+
+<script type="module">
+import { Escena, COLORES } from './js/escena.js';
+import { controlVector, casillas, boton } from './js/controles.js';
+import { fmt, par, fmtVec, fmtRaiz, norma, norma2, punto, escalar, resta, anguloGrados, renderizar } from './js/mate.js';
+import { montarEjercicios } from './js/ejercicios.js';
+import { g13 } from './js/generadores.js';
+
+const esc = new Escena(document.getElementById('escena'));
+const panel = document.getElementById('panel');
+const cU = controlVector(panel, { titulo: '\\vec u', color: COLORES.u, valor: [3, 2, 1] }, dibujar);
+const cV = controlVector(panel, { titulo: '\\vec v', color: COLORES.v, valor: [1, 4, -1] }, dibujar);
+const op = casillas(panel, [['ang', 'Ángulo θ', true], ['proy', 'Proyección de u sobre v', true], ['perp', 'Componente perpendicular', false]], dibujar);
+
+function dibujar() {
+  const u = cU.valor, v = cV.valor, O = [0, 0, 0];
+  esc.limpiar();
+  esc.flecha(O, u, COLORES.u, { etiqueta: '\\vec u' });
+  esc.flecha(O, v, COLORES.v, { etiqueta: '\\vec v' });
+  const nu = norma(u), nv = norma(v), p = punto(u, v);
+  const L = document.getElementById('lectura');
+  let html = `<p>$$\\vec u\\cdot\\vec v = (${fmt(u[0])})(${fmt(v[0])}) + (${fmt(u[1])})(${fmt(v[1])}) + (${fmt(u[2])})(${fmt(v[2])}) = ${fmt(p)}$$</p>`;
+  if (nu < 1e-9 || nv < 1e-9) {
+    html += '<p>Uno de los vectores es el vector cero: el ángulo no está definido.</p>';
+  } else {
+    const th = anguloGrados(u, v);
+    const r = Math.min(nu, nv) * 0.35 + 0.3;
+    if (op.ang) esc.arco(O, u, v, Math.min(r, 1.6), '#444', `\\theta`);
+    const pr = escalar(p / (nv * nv), v);
+    if (op.proy) {
+      const ext = escalar(7 / nv, v);
+      esc.segmento(escalar(-1, ext), ext, COLORES.v, { discontinuo: true, opacidad: 0.35 });
+      esc.segmento(u, pr, COLORES.gris, { discontinuo: true });
+      esc.flecha(O, pr, COLORES.r, { etiqueta: '\\operatorname{proy}_{\\vec v}\\vec u', grosor: 1.2 });
+    }
+    if (op.perp) esc.flecha(pr, u, COLORES.w, { etiqueta: '\\vec u-\\operatorname{proy}_{\\vec v}\\vec u', grosor: 0.9 });
+    let estado;
+    if (Math.abs(p) < 1e-9) estado = '<span class="etiqueta-estado estado-ok">Ortogonales: θ = 90°</span>';
+    else if (Math.abs(th) < 1e-6 || Math.abs(th - 180) < 1e-6) estado = '<span class="etiqueta-estado estado-info">Paralelos</span>';
+    else if (p > 0) estado = '<span class="etiqueta-estado estado-info">Ángulo agudo (producto positivo)</span>';
+    else estado = '<span class="etiqueta-estado estado-aviso">Ángulo obtuso (producto negativo)</span>';
+    html += `<p>$$\\cos\\theta = \\frac{${fmt(p)}}{${fmtRaiz(norma2(u)).latex.split(' \\approx')[0]}\\cdot ${fmtRaiz(norma2(v)).latex.split(' \\approx')[0]}} \\approx ${fmt(p / (nu * nv), 4)} \\qquad \\theta \\approx ${fmt(th, 2)}^\\circ$$</p>
+      <p>$$\\operatorname{comp}_{\\vec v}\\vec u = \\frac{${fmt(p)}}{${fmt(nv, 3)}} \\approx ${fmt(p / nv, 3)}, \\qquad \\operatorname{proy}_{\\vec v}\\vec u \\approx ${fmtVec(pr, 3)}$$</p>
+      <p>${estado}</p>`;
+  }
+  L.innerHTML = html; renderizar(L);
+}
+dibujar();
+
+montarEjercicios(document.getElementById('ejercicios'), g13, {
+  alVisualizar(vis) {
+    cU.valor = vis.u; cV.valor = vis.v; dibujar();
+    esc.encuadrar(Math.max(norma(vis.u), norma(vis.v)) * 1.2);
+    document.getElementById('escena').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+});
+</script>
+</main>
+<footer class="creditos">
+  <div class="contenido">
+    <div>
+      <div class="autora">Mtra. Georgina Elizabeth Partida López</div>
+      <div>Universidad Autónoma de Nayarit</div>
+      <div><a href="mailto:gina.partida@uan.edu.mx">gina.partida@uan.edu.mx</a></div>
+      <div class="orcid"><svg width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><g fill="#fff"><rect x="70" y="105" width="20" height="95" rx="2"/><circle cx="80" cy="76" r="13"/><path d="M108 105h50c38 0 55 27 55 47.5 0 22.5-18 47.5-55 47.5h-50zm20 17v61h28c30 0 36-23 36-30.5 0-12-8-30.5-36-30.5z"/></g></svg> ORCID: <a href="https://orcid.org/0000-0001-5183-0846" rel="author">https://orcid.org/0000-0001-5183-0846</a></div>
+    </div>
+    <div class="licencia">
+      Material de apoyo para la unidad de aprendizaje <em>Geometría Analítica del Espacio</em> (CBIMAT-232).<br>
+      Contenido: licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">CC BY-NC-SA 4.0</a>. Código: licencia MIT.
+      Bibliotecas: <a href="https://threejs.org">three.js</a> y <a href="https://katex.org">KaTeX</a> (MIT).
+    </div>
+  </div>
+</footer>
+</body>
+</html>

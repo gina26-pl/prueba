@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vectores en el espacio · Vectores en el espacio</title>
+  <meta name="description" content="Material interactivo de vectores en el espacio para Geometría Analítica del Espacio (CBIMAT-232), Universidad Autónoma de Nayarit. Escenas 3D, explicaciones y ejercicios con retroalimentación.">
+  <meta name="author" content="Mtra. Georgina Elizabeth Partida López, Universidad Autónoma de Nayarit">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="lib/katex/katex.min.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script defer src="lib/katex/katex.min.js"></script>
+  <script defer src="lib/katex/contrib/auto-render.min.js"></script>
+  <script type="importmap">
+  { "imports": { "three": "./lib/three/three.module.min.js", "three/addons/": "./lib/three/addons/" } }
+  </script>
+  <script type="module" src="js/pagina.js"></script>
+</head>
+<body>
+<header class="encabezado">
+  <a class="marca" href="index.html">Vectores en el espacio</a>
+  <div class="sub">Geometría Analítica del Espacio · Material interactivo</div>
+  <nav class="menu" aria-label="Secciones">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="1-1-vectores.html">1.1 Vectores</a>
+      <a href="1-2-operaciones.html">1.2 Operaciones</a>
+      <a href="1-3-producto-escalar.html">1.3 Producto escalar</a>
+      <a href="1-4-producto-vectorial.html">1.4 Producto vectorial</a>
+      <a href="1-5-producto-mixto.html">1.5 Producto mixto</a>
+      <a href="practica.html">Práctica</a>
+  </nav>
+</header>
+<main id="contenido">
+<noscript><p class="sin-js">Este material necesita JavaScript activado para mostrar las escenas 3D y los ejercicios.</p></noscript>
+<h1>Vectores en el espacio</h1>
+<p class="intro">Material interactivo para la unidad de aprendizaje <strong>Geometría Analítica del Espacio</strong> (CBIMAT-232). Cada sección combina una explicación breve, una escena tridimensional que puedes girar y manipular, preguntas para explorar y ejercicios con retroalimentación inmediata.</p>
+
+<h2>Contenido</h2>
+<div class="rejilla-modulos">
+  <a class="modulo" href="1-1-vectores.html">
+    <div class="num">Subtema 1.1</div>
+    <h3>Vectores en el espacio</h3>
+    <p>Definición, componentes y vector de posición. Magnitud, vector unitario y cosenos directores.</p>
+  </a>
+  <a class="modulo" href="1-2-operaciones.html">
+    <div class="num">Subtema 1.2</div>
+    <h3>Operaciones con vectores</h3>
+    <p>Suma, resta y multiplicación por escalar. Ley del paralelogramo y combinaciones lineales en 3D.</p>
+  </a>
+  <a class="modulo" href="1-3-producto-escalar.html">
+    <div class="num">Subtema 1.3</div>
+    <h3>Producto escalar</h3>
+    <p>Propiedades, ángulo entre vectores, ortogonalidad y proyecciones.</p>
+  </a>
+  <a class="modulo" href="1-4-producto-vectorial.html">
+    <div class="num">Subtema 1.4</div>
+    <h3>Producto vectorial</h3>
+    <p>Propiedades, regla de la mano derecha e interpretación como área.</p>
+  </a>
+  <a class="modulo" href="1-5-producto-mixto.html">
+    <div class="num">Subtema 1.5</div>
+    <h3>Producto mixto y volúmenes</h3>
+    <p>Triple producto escalar, volumen del paralelepípedo y del tetraedro, coplanaridad.</p>
+  </a>
+  <a class="modulo" href="practica.html">
+    <div class="num">Práctica</div>
+    <h3>Práctica integradora</h3>
+    <p>Ejercicios aleatorios de todos los subtemas, con solución paso a paso y visualización.</p>
+  </a>
+</div>
+
+<h2>Cómo usar las escenas 3D</h2>
+<div class="tarjeta">
+  <ul>
+    <li><strong>Girar:</strong> arrastra con el botón izquierdo del ratón o con un dedo.</li>
+    <li><strong>Acercar o alejar:</strong> rueda del ratón o pellizco con dos dedos.</li>
+    <li><strong>Desplazar:</strong> clic derecho y arrastrar, o dos dedos.</li>
+    <li><strong>Vistas rápidas:</strong> los botones de la esquina muestran la vista inicial o la vista desde cada plano coordenado; "Rejilla" muestra u oculta la rejilla del plano $xy$.</li>
+    <li>Los ejes se dibujan con el eje $z$ hacia arriba (sistema derecho). La parte negativa de cada eje aparece con línea discontinua.</li>
+  </ul>
+</div>
+
+<h2>Relación con el programa</h2>
+<p>El programa de la unidad de aprendizaje plantea como saber teórico <em>familiarizarse con los conceptos de vector en el espacio tridimensional, incluyendo su representación, operaciones vectoriales (suma, resta, producto escalar, producto vectorial), propiedades y aplicaciones</em>. Este material lo desarrolla en cinco subtemas y lo vincula con los contenidos de "El punto en el espacio":</p>
+<table class="tabla">
+  <tr><th>Subtema</th><th>Contenidos del programa con los que se relaciona</th></tr>
+  <tr><td>1.1 Vectores en el espacio</td><td>Sistemas de coordenadas rectangulares; distancia entre dos puntos; cosenos y números directores.</td></tr>
+  <tr><td>1.2 Operaciones con vectores</td><td>Representación y operaciones vectoriales (suma, resta, producto por escalar); paralelismo.</td></tr>
+  <tr><td>1.3 Producto escalar</td><td>Ángulo formado por dos rectas dirigidas; perpendicularidad.</td></tr>
+  <tr><td>1.4 Producto vectorial</td><td>Números directores de una recta perpendicular a dos dadas; base para la ecuación del plano.</td></tr>
+  <tr><td>1.5 Producto mixto y volúmenes</td><td>Coplanaridad; construcción de volúmenes.</td></tr>
+</table>
+
+<h2>Sugerencias didácticas</h2>
+<div class="tarjeta">
+  <ul>
+    <li>Cada sección incluye un recuadro <strong>"Para explorar"</strong> con preguntas que invitan a conjeturar a partir de la manipulación y después justificar algebraicamente.</li>
+    <li>Los ejercicios generan datos nuevos en cada intento; pueden usarse en clase, como tarea o como autoevaluación. La solución paso a paso permite contrastar procedimientos.</li>
+    <li>El botón "Ver en la escena 3D" de cada ejercicio conecta el registro algebraico con el geométrico.</li>
+    <li>El sitio funciona sin conexión a internet una vez descargado: las bibliotecas están incluidas en la carpeta <code>lib/</code>.</li>
+  </ul>
+</div>
+
+<h2>Cómo citar este material</h2>
+<div class="tarjeta">
+  <p>Partida López, G. E. (2026). <em>Vectores en el espacio: material interactivo para Geometría Analítica del Espacio</em> [Recurso educativo abierto]. Universidad Autónoma de Nayarit. <a href="https://github.com/gina26-pl/vectores-3d">https://github.com/gina26-pl/vectores-3d</a></p>
+</div>
+</main>
+<footer class="creditos">
+  <div class="contenido">
+    <div>
+      <div class="autora">Mtra. Georgina Elizabeth Partida López</div>
+      <div>Universidad Autónoma de Nayarit</div>
+      <div><a href="mailto:gina.partida@uan.edu.mx">gina.partida@uan.edu.mx</a></div>
+      <div class="orcid"><svg width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><g fill="#fff"><rect x="70" y="105" width="20" height="95" rx="2"/><circle cx="80" cy="76" r="13"/><path d="M108 105h50c38 0 55 27 55 47.5 0 22.5-18 47.5-55 47.5h-50zm20 17v61h28c30 0 36-23 36-30.5 0-12-8-30.5-36-30.5z"/></g></svg> ORCID: <a href="https://orcid.org/0000-0001-5183-0846" rel="author">https://orcid.org/0000-0001-5183-0846</a></div>
+    </div>
+    <div class="licencia">
+      Material de apoyo para la unidad de aprendizaje <em>Geometría Analítica del Espacio</em> (CBIMAT-232).<br>
+      Contenido: licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">CC BY-NC-SA 4.0</a>. Código: licencia MIT.
+      Bibliotecas: <a href="https://threejs.org">three.js</a> y <a href="https://katex.org">KaTeX</a> (MIT).
+    </div>
+  </div>
+</footer>
+</body>
+</html>

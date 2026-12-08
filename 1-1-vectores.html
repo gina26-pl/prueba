@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 Vectores en el espacio · Vectores en el espacio</title>
+  <meta name="description" content="Definición de vector en el espacio, componentes, vector de posición, magnitud, vector unitario y cosenos directores, con escenas 3D interactivas.">
+  <meta name="author" content="Mtra. Georgina Elizabeth Partida López, Universidad Autónoma de Nayarit">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="lib/katex/katex.min.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script defer src="lib/katex/katex.min.js"></script>
+  <script defer src="lib/katex/contrib/auto-render.min.js"></script>
+  <script type="importmap">
+  { "imports": { "three": "./lib/three/three.module.min.js", "three/addons/": "./lib/three/addons/" } }
+  </script>
+  <script type="module" src="js/pagina.js"></script>
+</head>
+<body>
+<header class="encabezado">
+  <a class="marca" href="index.html">Vectores en el espacio</a>
+  <div class="sub">Geometría Analítica del Espacio · Material interactivo</div>
+  <nav class="menu" aria-label="Secciones">
+      <a href="index.html">Inicio</a>
+      <a href="1-1-vectores.html" aria-current="page">1.1 Vectores</a>
+      <a href="1-2-operaciones.html">1.2 Operaciones</a>
+      <a href="1-3-producto-escalar.html">1.3 Producto escalar</a>
+      <a href="1-4-producto-vectorial.html">1.4 Producto vectorial</a>
+      <a href="1-5-producto-mixto.html">1.5 Producto mixto</a>
+      <a href="practica.html">Práctica</a>
+  </nav>
+</header>
+<main id="contenido">
+<noscript><p class="sin-js">Este material necesita JavaScript activado para mostrar las escenas 3D y los ejercicios.</p></noscript>
+<h1>1.1 Vectores en el espacio</h1>
+<p class="intro">Definición, componentes y vector de posición. Mueve los controles y gira la escena para observar cómo se relacionan las coordenadas de un punto con las componentes de un vector.</p>
+
+<h2>Definición</h2>
+<div class="definicion">
+  <p>Un <strong>vector</strong> en el espacio es un segmento dirigido $\overrightarrow{AB}$: tiene <em>magnitud</em> (longitud), <em>dirección</em> (la recta que lo contiene, o cualquier paralela) y <em>sentido</em> (de $A$ hacia $B$).</p>
+  <p>Dos segmentos dirigidos con igual magnitud, dirección y sentido representan el mismo <strong>vector libre</strong>. Por eso un vector puede dibujarse partiendo de cualquier punto.</p>
+</div>
+
+<h2>Componentes y vector de posición</h2>
+<p>En un sistema de coordenadas rectangulares $Oxyz$, a cada punto $P(x,y,z)$ le corresponde su <strong>vector de posición</strong> $\overrightarrow{OP}$, que parte del origen y termina en $P$. Sus <strong>componentes</strong> son las coordenadas del punto:</p>
+$$\overrightarrow{OP} = (x,\ y,\ z) = x\,\hat\imath + y\,\hat\jmath + z\,\hat k,$$
+<p>donde $\hat\imath = (1,0,0)$, $\hat\jmath = (0,1,0)$ y $\hat k = (0,0,1)$ son los vectores unitarios en la dirección positiva de los ejes.</p>
+
+<div class="laboratorio">
+  <div id="escena1" aria-label="Escena 3D: un punto P, su vector de posición y sus proyecciones sobre los ejes."></div>
+  <div class="panel" id="panel1"></div>
+</div>
+<div class="lectura" id="lectura1" aria-live="polite"></div>
+
+<div class="explora">
+  <h3>Para explorar</h3>
+  <ol>
+    <li>Coloca $P$ en cada uno de los ocho octantes. ¿Qué signos tienen sus coordenadas en cada caso?</li>
+    <li>Activa los ángulos directores. ¿Qué ocurre con $\cos\alpha$, $\cos\beta$ y $\cos\gamma$ cuando $P$ está sobre el eje $z$? ¿Y cuando está en el plano $xy$?</li>
+    <li>Cambia las componentes y observa la suma $\cos^2\alpha + \cos^2\beta + \cos^2\gamma$. Formula una conjetura y demuéstrala.</li>
+  </ol>
+</div>
+
+<h2>Vector entre dos puntos</h2>
+<p>Si $A(a_1,a_2,a_3)$ y $B(b_1,b_2,b_3)$, el vector con origen en $A$ y extremo en $B$ es</p>
+$$\overrightarrow{AB} = B - A = (b_1-a_1,\ b_2-a_2,\ b_3-a_3).$$
+<p>En la escena, la flecha discontinua es el representante de $\overrightarrow{AB}$ que parte del origen: tiene exactamente las mismas componentes. Mueve $A$ y $B$ juntos (misma traslación) y verás que el vector libre no cambia.</p>
+
+<div class="laboratorio">
+  <div id="escena2" aria-label="Escena 3D: el vector de A a B y su representante en el origen."></div>
+  <div class="panel" id="panel2"></div>
+</div>
+<div class="lectura" id="lectura2" aria-live="polite"></div>
+
+<h2>Magnitud, vector unitario y cosenos directores</h2>
+<div class="definicion">
+  <p>La <strong>magnitud</strong> o norma de $\vec v = (v_x, v_y, v_z)$ es $\;\lVert\vec v\rVert = \sqrt{v_x^2+v_y^2+v_z^2}$. En particular, la distancia entre $A$ y $B$ es $d(A,B) = \lVert\overrightarrow{AB}\rVert$.</p>
+  <p>Si $\vec v \neq \vec 0$, el <strong>vector unitario</strong> en su dirección y sentido es $\hat u = \dfrac{\vec v}{\lVert\vec v\rVert}$.</p>
+  <p>Los <strong>ángulos directores</strong> $\alpha,\beta,\gamma \in [0^\circ,180^\circ]$ son los que forma $\vec v$ con los semiejes positivos $x$, $y$, $z$. Sus cosenos, los <strong>cosenos directores</strong>, son las componentes de $\hat u$:</p>
+  $$\cos\alpha = \frac{v_x}{\lVert\vec v\rVert},\quad \cos\beta = \frac{v_y}{\lVert\vec v\rVert},\quad \cos\gamma = \frac{v_z}{\lVert\vec v\rVert},\qquad \cos^2\alpha+\cos^2\beta+\cos^2\gamma = 1.$$
+  <p>Cualesquiera tres números proporcionales a los cosenos directores, como las propias componentes $(v_x, v_y, v_z)$, son <strong>números directores</strong> de esa dirección.</p>
+</div>
+
+<h2>Ejercicios</h2>
+<div id="ejercicios"></div>
+
+<div class="navegacion-pie">
+  <a href="index.html">← Inicio</a>
+  <a href="1-2-operaciones.html">1.2 Operaciones con vectores →</a>
+</div>
+
+<script type="module">
+import { Escena, COLORES } from './js/escena.js';
+import { controlVector, casillas } from './js/controles.js';
+import { tex, fmt, fmtVec, fmtRaiz, norma, norma2, resta, renderizar } from './js/mate.js';
+import { montarEjercicios } from './js/ejercicios.js';
+import { g11 } from './js/generadores.js';
+
+// ---------- Escena 1: vector de posición ----------
+const e1 = new Escena(document.getElementById('escena1'));
+const panel1 = document.getElementById('panel1');
+const cP = controlVector(panel1, { titulo: '\\text{Punto } P(x,y,z)', color: COLORES.u, valor: [3, 4, 2.5] }, dibujar1);
+const op1 = casillas(panel1, [
+  ['caja', 'Caja de coordenadas', true],
+  ['comp', 'Componentes sobre los ejes', true],
+  ['ang', 'Ángulos directores', false],
+  ['unit', 'Vector unitario', false]
+], dibujar1);
+
+function signo(x) { return x > 0 ? '+' : x < 0 ? '−' : '0'; }
+
+function dibujar1() {
+  const [x, y, z] = cP.valor, P = [x, y, z];
+  e1.limpiar();
+  const n = norma(P);
+  if (op1.caja) {
+    const g = COLORES.gris;
+    const seg = (a, b) => e1.segmento(a, b, g, { discontinuo: true });
+    seg([x, 0, 0], [x, y, 0]); seg([0, y, 0], [x, y, 0]); seg([x, y, 0], [x, y, z]);
+    seg([x, 0, 0], [x, 0, z]); seg([0, 0, z], [x, 0, z]); seg([x, 0, z], [x, y, z]);
+    seg([0, y, 0], [0, y, z]); seg([0, 0, z], [0, y, z]); seg([0, y, z], [x, y, z]);
+  }
+  if (op1.comp) {
+    e1.flecha([0, 0, 0], [x, 0, 0], '#e4572e', { etiqueta: Math.abs(x) > 0.3 ? `${fmt(x)}\\,\\hat\\imath` : null, grosor: 0.8 });
+    e1.flecha([x, 0, 0], [x, y, 0], '#17a398', { etiqueta: Math.abs(y) > 0.3 ? `${fmt(y)}\\,\\hat\\jmath` : null, grosor: 0.8 });
+    e1.flecha([x, y, 0], [x, y, z], '#f4a261', { etiqueta: Math.abs(z) > 0.3 ? `${fmt(z)}\\,\\hat k` : null, grosor: 0.8 });
+  }
+  e1.flecha([0, 0, 0], P, COLORES.u, { etiqueta: '\\overrightarrow{OP}', grosor: 1.2, desplazamientoEtiqueta: [-x / 2, -y / 2, -z / 2 + 0.35] });
+  e1.punto(P, COLORES.u, `P`);
+  if (op1.ang && n > 1e-9) {
+    e1.arco([0, 0, 0], [1, 0, 0], P, 1.1, '#e4572e', '\\alpha');
+    e1.arco([0, 0, 0], [0, 1, 0], P, 1.4, '#17a398', '\\beta');
+    e1.arco([0, 0, 0], [0, 0, 1], P, 1.7, '#f4a261', '\\gamma');
+  }
+  if (op1.unit && n > 1e-9) {
+    e1.flecha([0, 0, 0], P.map((c) => c / n), COLORES.r, { etiqueta: '\\hat u', grosor: 1.3 });
+  }
+  // Lectura
+  const L = document.getElementById('lectura1');
+  const r = fmtRaiz(norma2(P));
+  const oct = (x && y && z) ? (x > 0 && y > 0 && z > 0 ? 'primer octante, signos (+, +, +)' : `octante con signos (${signo(x)}, ${signo(y)}, ${signo(z)})`)
+    : 'sobre un plano coordenado (no pertenece a ningún octante)';
+  let html = `<p>$$P${fmtVec(P)}, \\qquad \\overrightarrow{OP} = ${fmtVec(P)} = ${fmt(x)}\\,\\hat\\imath ${y < 0 ? '-' : '+'} ${fmt(Math.abs(y))}\\,\\hat\\jmath ${z < 0 ? '-' : '+'} ${fmt(Math.abs(z))}\\,\\hat k$$</p>`;
+  html += `<p>$$\\lVert\\overrightarrow{OP}\\rVert = \\sqrt{${fmt(x)}^2+${y < 0 ? `(${fmt(y)})` : fmt(y)}^2+${z < 0 ? `(${fmt(z)})` : fmt(z)}^2} = ${r.latex}$$</p>`;
+  if (n > 1e-9) {
+    const c = P.map((v) => v / n), a = c.map((v) => Math.acos(v) * 180 / Math.PI);
+    html += `<p>$$\\cos\\alpha \\approx ${fmt(c[0], 3)},\\ \\cos\\beta \\approx ${fmt(c[1], 3)},\\ \\cos\\gamma \\approx ${fmt(c[2], 3)} \\qquad \\alpha \\approx ${fmt(a[0], 1)}^\\circ,\\ \\beta \\approx ${fmt(a[1], 1)}^\\circ,\\ \\gamma \\approx ${fmt(a[2], 1)}^\\circ$$</p>`;
+  } else {
+    html += '<p>El vector cero no tiene dirección: no se definen el vector unitario ni los ángulos directores.</p>';
+  }
+  html += `<p><span class="etiqueta-estado estado-info">Ubicación</span> $P$ está ${oct}.</p>`;
+  L.innerHTML = html; renderizar(L);
+}
+dibujar1();
+
+// ---------- Escena 2: vector AB ----------
+const e2 = new Escena(document.getElementById('escena2'));
+const panel2 = document.getElementById('panel2');
+const cA = controlVector(panel2, { titulo: '\\text{Punto } A', color: COLORES.p, valor: [2, -2, 1] }, dibujar2);
+const cB = controlVector(panel2, { titulo: '\\text{Punto } B', color: COLORES.v, valor: [-1, 3, 4] }, dibujar2);
+const op2 = casillas(panel2, [['rep', 'Representante en el origen', true], ['tras', 'Segmentos de traslación', true]], dibujar2);
+
+function dibujar2() {
+  const A = cA.valor, B = cB.valor, v = resta(B, A);
+  e2.limpiar();
+  e2.punto(A, COLORES.p, 'A'); e2.punto(B, COLORES.v, 'B');
+  e2.flecha(A, B, COLORES.u, { etiqueta: '\\overrightarrow{AB}', grosor: 1.2 });
+  if (op2.rep) {
+    e2.flecha([0, 0, 0], v, COLORES.r, { etiqueta: '\\vec v', opacidad: 0.6 });
+    if (op2.tras) { e2.segmento([0, 0, 0], A, COLORES.gris, { discontinuo: true }); e2.segmento(v, B, COLORES.gris, { discontinuo: true }); }
+  }
+  const L = document.getElementById('lectura2');
+  const r = fmtRaiz(norma2(v));
+  L.innerHTML = `<p>$$\\overrightarrow{AB} = B - A = ${fmtVec(B)} - ${fmtVec(A)} = ${fmtVec(v)} = \\vec v$$</p>
+    <p>$$d(A,B) = \\lVert\\overrightarrow{AB}\\rVert = ${r.latex}$$</p>`;
+  renderizar(L);
+}
+dibujar2();
+
+montarEjercicios(document.getElementById('ejercicios'), g11, {
+  alVisualizar(vis) {
+    if (vis.A) { cA.valor = vis.A; cB.valor = vis.B; dibujar2(); e2.encuadrar(Math.max(norma(vis.A), norma(vis.B))); document.getElementById('escena2').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    else if (vis.u) { cP.valor = vis.u; dibujar1(); e1.encuadrar(norma(vis.u)); document.getElementById('escena1').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  }
+});
+</script>
+</main>
+<footer class="creditos">
+  <div class="contenido">
+    <div>
+      <div class="autora">Mtra. Georgina Elizabeth Partida López</div>
+      <div>Universidad Autónoma de Nayarit</div>
+      <div><a href="mailto:gina.partida@uan.edu.mx">gina.partida@uan.edu.mx</a></div>
+      <div class="orcid"><svg width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><g fill="#fff"><rect x="70" y="105" width="20" height="95" rx="2"/><circle cx="80" cy="76" r="13"/><path d="M108 105h50c38 0 55 27 55 47.5 0 22.5-18 47.5-55 47.5h-50zm20 17v61h28c30 0 36-23 36-30.5 0-12-8-30.5-36-30.5z"/></g></svg> ORCID: <a href="https://orcid.org/0000-0001-5183-0846" rel="author">https://orcid.org/0000-0001-5183-0846</a></div>
+    </div>
+    <div class="licencia">
+      Material de apoyo para la unidad de aprendizaje <em>Geometría Analítica del Espacio</em> (CBIMAT-232).<br>
+      Contenido: licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">CC BY-NC-SA 4.0</a>. Código: licencia MIT.
+      Bibliotecas: <a href="https://threejs.org">three.js</a> y <a href="https://katex.org">KaTeX</a> (MIT).
+    </div>
+  </div>
+</footer>
+</body>
+</html>
